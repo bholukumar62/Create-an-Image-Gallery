@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Image Gallery</title>
+    <!-- Using the Inter font for a clean aesthetic -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3f51b5; /* Indigo */
+            --secondary-color: #ffc107; /* Amber */
+            --background-color: #f8f9fa;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--background-color);
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- Header Styling --- */
+        header {
+            background-color: var(--primary-color);
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        /* --- Gallery Grid Layout (Mobile First) --- */
+        .gallery {
+            padding: 40px 0;
+            /* Using CSS Grid */
+            display: grid;
+            /* Default: 1 column for mobile */
+            grid-template-columns: 1fr;
+            gap: 20px; /* Space between grid items */
+        }
+
+        .image-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            overflow: hidden; /* Ensures image corners are rounded */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .image-card:hover {
+            transform: translateY(-5px); /* Lift on hover */
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .image-card img {
+            width: 100%;
+            height: 250px; /* Fixed height for uniformity */
+            object-fit: cover; /* Ensures image covers the area without distortion */
+            display: block;
+        }
+
+        .image-info {
+            padding: 15px;
+            text-align: center;
+        }
+
+        .image-info h3 {
+            margin: 0 0 5px 0;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+
+        .image-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            color: #666;
+        }
+        
+        /* --- Responsive Breakpoint (Desktop/Tablet) --- */
+        @media (min-width: 768px) {
+            .gallery {
+                /* Desktop: 3 equal columns */
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <h1>Responsive Photo Showcase</h1>
+            <p>A CSS Grid gallery demoing mobile-to-desktop responsiveness.</p>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="gallery">
+
+            <!-- Card 1 -->
+            <div class="image-card">
+                <img src="https://picsum.photos/id/237/400/300" alt="A dog looking up">
+                <div class="image-info">
+                    <h3>Morning Fog</h3>
+                    <p>Photo ID: 237 | Photographer: John F.</p>
+                </div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="image-card">
+                <img src="https://picsum.photos/id/1084/400/300" alt="A boat in clear blue water">
+                <div class="image-info">
+                    <h3>Ocean View</h3>
+                    <p>Photo ID: 1084 | Photographer: Jane R.</p>
+                </div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="image-card">
+                <img src="https://picsum.photos/id/30/400/300" alt="A dense green forest">
+                <div class="image-info">
+                    <h3>Deep Woods</h3>
+                    <p>Photo ID: 30 | Photographer: Mike T.</p>
+                </div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="image-card">
+                <img src="https://picsum.photos/id/400/400/300" alt="A city skyline at sunset">
+                <div class="image-info">
+                    <h3>City Sunset</h3>
+                    <p>Photo ID: 400 | Photographer: Chris B.</p>
+                </div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="image-card">
+                <img src="https://picsum.photos/id/1025/400/300" alt="A beautiful mountain landscape">
+                <div class="image-info">
+                    <h3>Mountain Peak</h3>
+                    <p>Photo ID: 1025 | Photographer: Alex P.</p>
+                </div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="image-card">
+                <img src="https://picsum.photos/id/83/400/300" alt="A geometric building facade">
+                <div class="image-info">
+                    <h3>Modern Structure</h3>
+                    <p>Photo ID: 83 | Photographer: Susan H.</p>
+                </div>
+            </div>
+
+        </section>
+    </main>
+
+</body>
+</html>
